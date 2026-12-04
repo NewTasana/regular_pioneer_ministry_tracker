@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regular Pioneer Ministry Tracker</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #dbe2ea;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    /* Header & Quick Backup Bar */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .quick-backup {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Navigation Tabs */
+    nav.tabs {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 12px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    nav.tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 12px 14px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .badge-count {
+      background: #e2e8f0;
+      color: var(--text);
+      font-size: 0.75rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .tab-btn.active .badge-count {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 960px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      min-height: 42px;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: #cbd5e1;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      min-height: 34px;
+    }
+
+    .btn-lg {
+      padding: 13px 20px;
+      font-size: 1rem;
+      min-height: 48px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .btn-success:hover {
+      background: #166534;
+    }
+
+    .btn-warning {
+      background: var(--warning-soft);
+      border-color: #fcd34d;
+      color: var(--warning);
+    }
+
+    .btn-warning:hover {
+      background: #fef3c7;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      border-color: #99f6e4;
+      color: var(--accent);
+    }
+
+    .btn-accent:hover {
+      background: #ccfbf1;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      min-height: 42px;
+    }
+
+    textarea {
+      min-height: 72px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    /* Timer Display */
+    .timer-box {
+      text-align: center;
+      padding: 20px 12px;
+      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1px solid #dbeafe;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+    }
+
+    .timer-status-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .timer-status-pill.running {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .timer-digits {
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(2.4rem, 7vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      margin: 4px 0;
+    }
+
+    .timer-sub {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    .timer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .quick-adjust-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    /* Progress Bar for 50hr Pioneer Goal */
+    .stat-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #0d9488);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Status Pills for Door-to-Door */
+    .status-chip {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .st-nah { background: #f1f5f9; color: #475569; }
+    .st-good { background: #dcfce7; color: #15803d; }
+    .st-busy { background: #fef3c7; color: #b45309; }
+    .st-followup { background: #dbeafe; color: #1d4ed8; }
+    .st-dnc { background: #fee2e2; color: #b91c1c; }
+
+    /* Record Lists */
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .record-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .record-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .record-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .record-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .record-notes {
+      font-size: 0.92rem;
+      color: var(--text);
+      background: var(--surface-alt);
+      padding: 8px 10px;
+      border-radius: 6px;
+      border-left: 3px solid #cbd5e1;
+      white-space: pre-wrap;
+    }
+
+    .record-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    /* Table for Session Logs */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    /* Toast Notification & Custom Modal */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      left: 20px;
+      max-width: 420px;
+      margin: 0 auto;
+      background: #1e293b;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 0.2s, transform 0.2s;
+      text-align: center;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 150;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 480px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+    }
+
+    .modal-card p {
+      margin: 0 0 16px;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .filter-bar input {
+      flex: 2 1 200px;
+    }
+
+    .filter-bar select {
+      flex: 1 1 150px;
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        padding: 10px 12px;
+      }
+      .btn-lg {
+        width: 100%;
+      }
+      .timer-controls .btn {
+        flex: 1 1 45%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header with Always-Accessible Daily Export / Import -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">RP</div>
+        <div>
+          <h1>Regular Pioneer Tracker</h1>
+          <p id="headerStatusText">Ready • Local &amp; JSON File Sync</p>
+        </div>
+      </div>
+
+      <div class="quick-backup">
+        <button type="button" class="btn btn-primary btn-sm" onclick="exportBackupJSON()">
+          ⬇ Save / Export Day
+        </button>
+        <button type="button" class="btn btn-sm" onclick="triggerImportJSON()">
+          ⬆ Load / Resume Day
+        </button>
+        <input type="file" id="jsonFileInput" accept=".json,application/json" style="display:none" onchange="handleImportFile(event)" />
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="timer" onclick="switchTab('timer')">
+        ⏱ Timer &amp; Summary
+      </button>
+      <button type="button" class="tab-btn" data-tab="d2d" onclick="switchTab('d2d')">
+        🚪 Door-to-Door <span class="badge-count" id="badge-d2d">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="rv" onclick="switchTab('rv')">
+        🔄 Return Visits <span class="badge-count" id="badge-rv">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="bs" onclick="switchTab('bs')">
+        📖 Bible Studies <span class="badge-count" id="badge-bs">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="backup" onclick="switchTab('backup')">
+        💾 Backup &amp; Month Reset
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         TAB 1: TIMER & MONTHLY SUMMARY
+    ========================================================== -->
+    <section id="tab-timer" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Ministry Session Timer</h2>
+          <span class="record-meta" id="todayDateLabel"></span>
+        </div>
+
+        <div class="timer-box">
+          <div id="timerStatusPill" class="timer-status-pill">Paused</div>
+          <div id="timerDisplay" class="timer-digits">00:00:00</div>
+          <div id="timerSubSummary" class="timer-sub">Current unlogged session: 0 hrs 0 mins</div>
+
+          <div class="timer-controls">
+            <button type="button" id="btnStartPause" class="btn btn-success btn-lg" onclick="toggleTimer()">
+              ▶ Start Timer
+            </button>
+            <button type="button" class="btn btn-primary btn-lg" onclick="openSaveSessionModal()">
+              ✔ Log Session to Month
+            </button>
+            <button type="button" class="btn btn-lg" onclick="confirmResetCurrentTimer()">
+              ↺ Reset Session
+            </button>
+          </div>
+
+          <div class="quick-adjust-row">
+            <span class="record-meta" style="font-weight:600;">Quick Adjust Session:</span>
+            <button type="button" class="btn btn-sm" onclick="adjustSessionMinutes(-15)">-15m</button>
+            <button type="button" class="btn btn-sm" onclick="adjustSessionMinutes(15)">+15m</button>
+            <button type="button" class="btn btn-sm" onclick="adjustSessionMinutes(30)">+30m</button>
+            <button type="button" class="btn btn-sm" onclick="adjustSessionMinutes(60)">+1h</button>
+            <button type="button" class="btn btn-sm btn-accent" onclick="openManualTimeModal()">+ Custom HH:MM</button>
+          </div>
+        </div>
+
+        <!-- Monthly Totals & Regular Pioneer 50-Hour Goal Progress -->
+        <div class="grid-3">
+          <div class="stat-card">
+            <div class="stat-label">Logged Month Time</div>
+            <div class="stat-value" id="statLoggedTime">0h 0m</div>
+            <div class="stat-sub" id="statCombinedTime">Including active session: 0h 0m</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">50-Hour Pioneer Goal</div>
+            <div class="stat-value" id="statGoalPercent">0%</div>
+            <div class="stat-sub" id="statGoalRemaining">50h 0m remaining</div>
+            <div class="progress-track">
+              <div class="progress-fill" id="goalProgressBar" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Monthly Activity</div>
+            <div class="stat-value" id="statActivityCounts">0 RVs • 0 BS</div>
+            <div class="stat-sub" id="statD2DCount">0 Door-to-Door records</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Logged Sessions List -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Daily Time Log (Current Month)</h2>
+          <button type="button" class="btn btn-sm btn-accent" onclick="openManualTimeModal(true)">
+            + Add Past Day Entry
+          </button>
+        </div>
+        <div id="sessionLogContainer"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: DOOR-TO-DOOR RECORD
+    ========================================================== -->
+    <section id="tab-d2d" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="d2dFormTitle">Add Door-to-Door Record</h2>
+        </div>
+
+        <form id="d2dForm" onsubmit="saveD2DRecord(event)">
+          <input type="hidden" id="d2dEditId" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="d2dStreet">Street / Territory *</label>
+              <input type="text" id="d2dStreet" placeholder="e.g., Oak Ave / Terr #14" required />
+            </div>
+            <div class="form-group">
+              <label for="d2dHouse">House / Apt # *</label>
+              <input type="text" id="d2dHouse" placeholder="e.g., 412 or Apt 3B" required />
+            </div>
+            <div class="form-group">
+              <label for="d2dStatus">Outcome / Status</label>
+              <select id="d2dStatus">
+                <option value="Not at Home">Not at Home</option>
+                <option value="Good Call">Good Call / Interested</option>
+                <option value="Follow-up Needed">Follow-up Needed</option>
+                <option value="Busy">Busy / Come Back</option>
+                <option value="Do Not Call">Do Not Call</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="d2dDate">Date</label>
+              <input type="date" id="d2dDate" />
+            </div>
+            <div class="form-group full">
+              <label for="d2dNotes">Notes (Topic, Tract/Publication left, Language, Name)</label>
+              <input type="text" id="d2dNotes" placeholder="e.g., Left 'What Is the Kingdom?' tract, friendly gentleman" />
+            </div>
+          </div>
+
+          <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-primary" id="d2dSubmitBtn">Save Door Record</button>
+            <button type="button" class="btn" id="d2dCancelEditBtn" style="display:none;" onclick="resetD2DForm()">Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Door-to-Door Log</h2>
+          <span class="record-meta" id="d2dSummaryLine"></span>
+        </div>
+
+        <div class="filter-bar">
+          <input type="text" id="d2dSearch" placeholder="Search street, house #, or notes..." oninput="renderD2DList()" />
+          <select id="d2dFilterStatus" onchange="renderD2DList()">
+            <option value="ALL">All Statuses</option>
+            <option value="Not at Home">Not at Home</option>
+            <option value="Good Call">Good Call / Interested</option>
+            <option value="Follow-up Needed">Follow-up Needed</option>
+            <option value="Busy">Busy / Come Back</option>
+            <option value="Do Not Call">Do Not Call</option>
+          </select>
+        </div>
+
+        <div id="d2dListContainer" class="item-list"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: RETURN VISITS
+    ========================================================== -->
+    <section id="tab-rv" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="rvFormTitle">Add Return Visit</h2>
+        </div>
+
+        <form id="rvForm" onsubmit="saveRVRecord(event)">
+          <input type="hidden" id="rvEditId" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="rvName">Name / Description *</label>
+              <input type="text" id="rvName" placeholder="e.g., Sarah Miller" required />
+            </div>
+            <div class="form-group">
+              <label for="rvAddress">Address / Phone *</label>
+              <input type="text" id="rvAddress" placeholder="e.g., 412 Oak Ave (555-0192)" required />
+            </div>
+            <div class="form-group">
+              <label for="rvBestTime">Best Day &amp; Time to Call</label>
+              <input type="text" id="rvBestTime" placeholder="e.g., Saturday mornings after 10am" />
+            </div>
+            <div class="form-group">
+              <label for="rvLastDate">Last Visit Date</label>
+              <input type="date" id="rvLastDate" />
+            </div>
+            <div class="form-group">
+              <label for="rvTopic">Topic / Scripture / Publication</label>
+              <input type="text" id="rvTopic" placeholder="e.g., Rev 21:4 - Enjoy Life Forever brochure" />
+            </div>
+            <div class="form-group">
+              <label for="rvNextStep">Next Question / Plan</label>
+              <input type="text" id="rvNextStep" placeholder="e.g., Discuss Lesson 01 question 2" />
+            </div>
+            <div class="form-group full">
+              <label for="rvNotes">Progress Notes</label>
+              <textarea id="rvNotes" placeholder="Conversation details, family info, interests..."></textarea>
+            </div>
+          </div>
+
+          <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-primary" id="rvSubmitBtn">Save Return Visit</button>
+            <button type="button" class="btn" id="rvCancelEditBtn" style="display:none;" onclick="resetRVForm()">Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Return Visits List</h2>
+          <input type="text" id="rvSearch" placeholder="Filter return visits..." style="max-width: 240px;" oninput="renderRVList()" />
+        </div>
+        <div id="rvListContainer" class="item-list"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: BIBLE STUDIES
+    ========================================================== -->
+    <section id="tab-bs" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" id="bsFormTitle">Add Bible Study</h2>
+        </div>
+
+        <form id="bsForm" onsubmit="saveBSRecord(event)">
+          <input type="hidden" id="bsEditId" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="bsName">Student Name *</label>
+              <input type="text" id="bsName" placeholder="e.g., David &amp; Maria" required />
+            </div>
+            <div class="form-group">
+              <label for="bsContact">Address / Contact</label>
+              <input type="text" id="bsContact" placeholder="e.g., 108 Pine St or Zoom" />
+            </div>
+            <div class="form-group">
+              <label for="bsPublication">Publication &amp; Current Lesson</label>
+              <input type="text" id="bsPublication" placeholder="e.g., Enjoy Life Forever! - Lesson 08" />
+            </div>
+            <div class="form-group">
+              <label for="bsSchedule">Usual Day &amp; Time</label>
+              <input type="text" id="bsSchedule" placeholder="e.g., Tuesdays at 6:30 PM" />
+            </div>
+            <div class="form-group full">
+              <label for="bsNotes">Study Notes &amp; Next Lesson Prep</label>
+              <textarea id="bsNotes" placeholder="Key points to review, prayer requests, spiritual progress..."></textarea>
+            </div>
+          </div>
+
+          <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-primary" id="bsSubmitBtn">Save Bible Study</button>
+            <button type="button" class="btn" id="bsCancelEditBtn" style="display:none;" onclick="resetBSForm()">Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Active Bible Studies</h2>
+          <span class="record-meta" id="bsConductedSummary">0 conducted this month</span>
+        </div>
+        <div id="bsListContainer" class="item-list"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 5: BACKUP, EXPORT / IMPORT & MONTH RESET
+    ========================================================== -->
+    <section id="tab-backup" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom: 8px;">Daily Save &amp; Resume Workflow</h2>
+        <p class="record-meta" style="margin-bottom: 16px;">
+          Your progress automatically saves in this browser, and you can export a portable <strong>.json</strong> file at the end of each day in service. Next time you go out (even on a different device), click <strong>Load / Resume Day</strong> to pick up right where you left off.
+        </p>
+
+        <div class="grid-2">
+          <div class="stat-card">
+            <div class="stat-label">1. End of Ministry Day</div>
+            <p style="font-size: 0.9rem; margin: 8px 0 12px;">
+              Downloads a complete snapshot of your timer, monthly hours, door-to-door notes, return visits, and Bible studies.
+            </p>
+            <button type="button" class="btn btn-primary" style="width:100%;" onclick="exportBackupJSON()">
+              ⬇ Export / Save Backup (.json)
+            </button>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">2. Next Time in Ministry</div>
+            <p style="font-size: 0.9rem; margin: 8px 0 12px;">
+              Select your saved <code>ministry-tracker-*.json</code> file to restore your exact timer and all records.
+            </p>
+            <button type="button" class="btn btn-success" style="width:100%;" onclick="triggerImportJSON()">
+              ⬆ Import / Load Backup (.json)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title" style="margin-bottom: 8px;">End-of-Month Summary &amp; New Month Reset</h2>
+        <p class="record-meta" style="margin-bottom: 14px;">
+          Ready to turn in your monthly field service report? Copy your summary below, export a final backup for your records, and start a fresh month without losing your Return Visits, Bible Studies, or Door-to-Door notes.
+        </p>
+
+        <div class="stat-card" style="margin-bottom: 14px; background: #f8fafc;">
+          <pre id="monthlyReportPreview" style="margin:0; font-family: inherit; white-space: pre-wrap; font-size: 0.92rem;"></pre>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <button type="button" class="btn btn-accent" onclick="copyMonthlyReport()">
+            📋 Copy Monthly Report Summary
+          </button>
+          <button type="button" class="btn btn-warning" onclick="openNewMonthModal()">
+            🗓 Start New Month (Reset Hours &amp; Study Checkmarks)
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MODALS (No browser alert/confirm used)
+  ========================================================== -->
+  <!-- Save Session Modal -->
+  <div id="saveSessionModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3>Log Session to Monthly Total</h3>
+      <p id="saveSessionPromptText">Save current session time to your monthly log?</p>
+      <div class="form-group" style="margin-bottom: 10px;">
+        <label for="sessionLogDate">Date</label>
+        <input type="date" id="sessionLogDate" />
+      </div>
+      <div class="form-group">
+        <label for="sessionLogNote">Optional Note (e.g., Morning D2D, Cart witnessing, Bible study)</label>
+        <input type="text" id="sessionLogNote" placeholder="e.g., Door-to-door on Oak Ave + 2 RVs" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeModal('saveSessionModal')">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="confirmLogSession()">Save to Monthly Log</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manual Time / Past Day Entry Modal -->
+  <div id="manualTimeModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 id="manualTimeModalTitle">Add Custom Time</h3>
+      <p id="manualTimeModalDesc">Enter hours and minutes to add.</p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="manualHours">Hours</label>
+          <input type="number" id="manualHours" min="0" max="24" value="1" />
+        </div>
+        <div class="form-group">
+          <label for="manualMinutes">Minutes</label>
+          <input type="number" id="manualMinutes" min="0" max="59" value="0" />
+        </div>
+        <div class="form-group full" id="manualDateGroup" style="display:none;">
+          <label for="manualLogDate">Date</label>
+          <input type="date" id="manualLogDate" />
+        </div>
+        <div class="form-group full" id="manualNoteGroup" style="display:none;">
+          <label for="manualLogNote">Note</label>
+          <input type="text" id="manualLogNote" placeholder="e.g., Informal witnessing / Evening study" />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeModal('manualTimeModal')">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="submitManualTime()">Apply Time</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 id="confirmModalTitle">Confirm Action</h3>
+      <p id="confirmModalBody">Are you sure?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeModal('confirmModal')">Cancel</button>
+        <button type="button" id="confirmModalBtn" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Log RV Visit Modal -->
+  <div id="rvVisitModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 id="rvVisitModalTitle">Log Return Visit</h3>
+      <p>Update last visit date and append a note to this Return Visit.</p>
+      <input type="hidden" id="rvVisitTargetId" />
+      <div class="form-group" style="margin-bottom: 10px;">
+        <label for="rvVisitDate">Visit Date</label>
+        <input type="date" id="rvVisitDate" />
+      </div>
+      <div class="form-group" style="margin-bottom: 10px;">
+        <label for="rvVisitNewNote">What was discussed?</label>
+        <textarea id="rvVisitNewNote" placeholder="e.g., Read Psalm 37:29, agreed to start Enjoy Life Forever next Tuesday"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="rvVisitNextStep">Updated Next Step</label>
+        <input type="text" id="rvVisitNextStep" placeholder="Next question or scripture..." />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeModal('rvVisitModal')">Cancel</button>
+        <button type="button" class="btn btn-success" onclick="submitRVVisit()">Save Visit Update</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       STATE & PERSISTENCE
+    ========================================================================= */
+    const STORAGE_KEY = 'regular_pioneer_tracker_v1';
+    const PIONEER_MONTHLY_GOAL_SECONDS = 50 * 3600; // 50 hours
+
+    let appState = {
+      timer: {
+        accumulatedSeconds: 0, // Paused/accumulated seconds in current unlogged session
+        isRunning: false,
+        lastStartedAt: null    // Epoch ms when started (survives refreshes & exports cleanly)
+      },
+      sessions: [],   // { id, date, seconds, note }
+      d2d: [],        // { id, street, house, status, date, notes }
+      rvs: [],        // { id, name, address, bestTime, lastDate, topic, nextStep, notes }
+      studies: [],    // { id, name, contact, publication, schedule, notes, conductedThisMonth, sessionsCount }
+      lastSavedAt: null
+    };
+
+    let timerInterval = null;
+    let manualTimeDirectlyToLog = false;
+    let pendingConfirmCallback = null;
+
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now - offset).toISOString().slice(0, 10);
+    }
+
+    function generateId() {
+      return Date.now().toString(36) + Math.random().toString(36).substring(2, 7);
+    }
+
+    function saveState() {
+      try {
+        appState.lastSavedAt = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        updateHeaderStatus();
+      } catch (e) {
+        console.warn('LocalStorage save failed:', e);
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          mergeImportedState(parsed);
+        }
+      } catch (e) {
+        console.warn('LocalStorage load failed:', e);
+      }
+    }
+
+    function mergeImportedState(data) {
+      if (!data || typeof data !== 'object') return;
+      appState.timer = {
+        accumulatedSeconds: Number(data.timer?.accumulatedSeconds) || 0,
+        isRunning: Boolean(data.timer?.isRunning),
+        lastStartedAt: data.timer?.lastStartedAt ? Number(data.timer.lastStartedAt) : null
+      };
+      appState.sessions = Array.isArray(data.sessions) ? data.sessions : [];
+      appState.d2d = Array.isArray(data.d2d) ? data.d2d : [];
+      appState.rvs = Array.isArray(data.rvs) ? data.rvs : [];
+      appState.studies = Array.isArray(data.studies) ? data.studies : [];
+      appState.lastSavedAt = data.lastSavedAt || new Date().toISOString();
+    }
+
+    function updateHeaderStatus() {
+      const el = document.getElementById('headerStatusText');
+      if (!appState.lastSavedAt) {
+        el.textContent = 'Ready • Local & JSON File Sync';
+        return;
+      }
+      const d = new Date(appState.lastSavedAt);
+      const timeStr = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      el.textContent = `Auto-saved ${timeStr} • Export daily to keep file backup`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toast._timeout);
+      toast._timeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    /* =========================================================================
+       NAVIGATION TABS & MODALS
+    ========================================================================= */
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === 'tab-' + tabName);
+      });
+      if (tabName === 'backup') {
+        renderMonthlyReportPreview();
+      }
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function askConfirm(title, body, btnLabel, btnClass, callback) {
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalBody').textContent = body;
+      const btn = document.getElementById('confirmModalBtn');
+      btn.textContent = btnLabel;
+      btn.className = 'btn ' + (btnClass || 'btn-danger');
+      pendingConfirmCallback = callback;
+      btn.onclick = () => {
+        closeModal('confirmModal');
+        if (pendingConfirmCallback) pendingConfirmCallback();
+      };
+      openModal('confirmModal');
+    }
+
+    /* =========================================================================
+       1. MINUTE / HOUR TIME TRACKER
+    ========================================================================= */
+    function getCurrentSessionSeconds() {
+      let total = appState.timer.accumulatedSeconds;
+      if (appState.timer.isRunning && appState.timer.lastStartedAt) {
+        const elapsed = Math.floor((Date.now() - appState.timer.lastStartedAt) / 1000);
+        if (elapsed > 0) total += elapsed;
+      }
+      return Math.max(0, total);
+    }
+
+    function formatHMS(totalSeconds) {
+      const hrs = Math.floor(totalSeconds / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+      return [hrs, mins, secs].map(v => String(v).padStart(2, '0')).join(':');
+    }
+
+    function formatHoursMins(totalSeconds) {
+      const totalMins = Math.floor(totalSeconds / 60);
+      const hrs = Math.floor(totalMins / 60);
+      const mins = totalMins % 60;
+      return `${hrs}h ${mins}m`;
+    }
+
+    function toggleTimer() {
+      if (appState.timer.isRunning) {
+        // Pause
+        appState.timer.accumulatedSeconds = getCurrentSessionSeconds();
+        appState.timer.isRunning = false;
+        appState.timer.lastStartedAt = null;
+        showToast('Timer paused');
+      } else {
+        // Start
+        appState.timer.isRunning = true;
+        appState.timer.lastStartedAt = Date.now();
+        showToast('Timer started');
+      }
+      saveState();
+      updateTimerUI();
+    }
+
+    function adjustSessionMinutes(deltaMinutes) {
+      const current = getCurrentSessionSeconds();
+      const updated = Math.max(0, current + deltaMinutes * 60);
+      appState.timer.accumulatedSeconds = updated;
+      if (appState.timer.isRunning) {
+        appState.timer.lastStartedAt = Date.now();
+      }
+      saveState();
+      updateTimerUI();
+      showToast(`${deltaMinutes >= 0 ? '+' : ''}${deltaMinutes} min applied to current session`);
+    }
+
+    function confirmResetCurrentTimer() {
+      if (getCurrentSessionSeconds() === 0) {
+        showToast('Session timer is already 00:00:00');
+        return;
+      }
+      askConfirm(
+        'Reset Current Session Timer?',
+        'This clears the active unlogged session back to 00:00:00. Your already-logged monthly sessions will remain safe.',
+        'Reset Session',
+        'btn-danger',
+        () => {
+          appState.timer.accumulatedSeconds = 0;
+          appState.timer.isRunning = false;
+          appState.timer.lastStartedAt = null;
+          saveState();
+          updateTimerUI();
+          showToast('Current session timer reset');
+        }
+      );
+    }
+
+    function openSaveSessionModal() {
+      const secs = getCurrentSessionSeconds();
+      if (secs < 60) {
+        showToast('Record at least 1 minute before logging a session.');
+        return;
+      }
+      document.getElementById('saveSessionPromptText').textContent =
+        `Log ${formatHoursMins(secs)} (${formatHMS(secs)}) to your monthly total and reset the active timer for your next outing?`;
+      document.getElementById('sessionLogDate').value = getTodayISO();
+      document.getElementById('sessionLogNote').value = '';
+      openModal('saveSessionModal');
+    }
+
+    function confirmLogSession() {
+      const secs = getCurrentSessionSeconds();
+      if (secs < 60) {
+        closeModal('saveSessionModal');
+        return;
+      }
+      const dateVal = document.getElementById('sessionLogDate').value || getTodayISO();
+      const noteVal = document.getElementById('sessionLogNote').value.trim();
+
+      appState.sessions.unshift({
+        id: generateId(),
+        date: dateVal,
+        seconds: secs,
+        note: noteVal
+      });
+
+      // Reset active timer after logging
+      appState.timer.accumulatedSeconds = 0;
+      appState.timer.isRunning = false;
+      appState.timer.lastStartedAt = null;
+
+      saveState();
+      closeModal('saveSessionModal');
+      renderAll();
+      showToast(`Logged ${formatHoursMins(secs)} to monthly total!`);
+    }
+
+    function openManualTimeModal(directlyToLog = false) {
+      manualTimeDirectlyToLog = directlyToLog;
+      document.getElementById('manualHours').value = 1;
+      document.getElementById('manualMinutes').value = 0;
+      document.getElementById('manualLogDate').value = getTodayISO();
+      document.getElementById('manualLogNote').value = '';
+
+      if (directlyToLog) {
+        document.getElementById('manualTimeModalTitle').textContent = 'Add Past Day / Manual Log Entry';
+        document.getElementById('manualTimeModalDesc').textContent = 'Add completed hours and minutes directly to your monthly log.';
+        document.getElementById('manualDateGroup').style.display = 'flex';
+        document.getElementById('manualNoteGroup').style.display = 'flex';
+      } else {
+        document.getElementById('manualTimeModalTitle').textContent = 'Add Custom Time to Session';
+        document.getElementById('manualTimeModalDesc').textContent = 'Add hours and minutes to your current active session timer.';
+        document.getElementById('manualDateGroup').style.display = 'none';
+        document.getElementById('manualNoteGroup').style.display = 'none';
+      }
+      openModal('manualTimeModal');
+    }
+
+    function submitManualTime() {
+      const h = Math.max(0, parseInt(document.getElementById('manualHours').value, 10) || 0);
+      const m = Math.max(0, parseInt(document.getElementById('manualMinutes').value, 10) || 0);
+      const addSecs = h * 3600 + m * 60;
+      if (addSecs <= 0) {
+        showToast('Please enter at least 1 minute.');
+        return;
+      }
+
+      if (manualTimeDirectlyToLog) {
+        const dateVal = document.getElementById('manualLogDate').value || getTodayISO();
+        const noteVal = document.getElementById('manualLogNote').value.trim();
+        appState.sessions.unshift({
+          id: generateId(),
+          date: dateVal,
+          seconds: addSecs,
+          note: noteVal
+        });
+        saveState();
+        closeModal('manualTimeModal');
+        renderAll();
+        showToast(`Added ${formatHoursMins(addSecs)} to monthly log`);
+      } else {
+        appState.timer.accumulatedSeconds = getCurrentSessionSeconds() + addSecs;
+        if (appState.timer.isRunning) {
+          appState.timer.lastStartedAt = Date.now();
+        }
+        saveState();
+        closeModal('manualTimeModal');
+        updateTimerUI();
+        showToast(`Added ${formatHoursMins(addSecs)} to session timer`);
+      }
+    }
+
+    function deleteSessionLog(id) {
+      askConfirm(
+        'Delete Time Log Entry?',
+        'This will remove this entry and subtract its time from your monthly total.',
+        'Delete Entry',
+        'btn-danger',
+        () => {
+          appState.sessions = appState.sessions.filter(s => s.id !== id);
+          saveState();
+          renderAll();
+          showToast('Session log removed');
+        }
+      );
+    }
+
+    function getTotalLoggedSeconds() {
+      return appState.sessions.reduce((sum, item) => sum + (Number(item.seconds) || 0), 0);
+    }
+
+    function updateTimerUI() {
+      const sessionSecs = getCurrentSessionSeconds();
+      const loggedSecs = getTotalLoggedSeconds();
+      const combinedSecs = loggedSecs + sessionSecs;
+
+      // Timer display
+      document.getElementById('timerDisplay').textContent = formatHMS(sessionSecs);
+      document.getElementById('timerSubSummary').textContent =
+        `Current unlogged session: ${formatHoursMins(sessionSecs)}`;
+
+      const pill = document.getElementById('timerStatusPill');
+      const startBtn = document.getElementById('btnStartPause');
+      if (appState.timer.isRunning) {
+        pill.textContent = '● Counting Ministry Time';
+        pill.classList.add('running');
+        startBtn.textContent = '⏸ Pause Timer';
+        startBtn.className = 'btn btn-warning btn-lg';
+      } else {
+        pill.textContent = sessionSecs > 0 ? 'Paused (Ready to Resume)' : 'Ready';
+        pill.classList.remove('running');
+        startBtn.textContent = sessionSecs > 0 ? '▶ Resume Timer' : '▶ Start Timer';
+        startBtn.className = 'btn btn-success btn-lg';
+      }
+
+      // Summary stats
+      document.getElementById('statLoggedTime').textContent = formatHoursMins(loggedSecs);
+      document.getElementById('statCombinedTime').textContent =
+        `With active session: ${formatHoursMins(combinedSecs)}`;
+
+      const pct = Math.min(100, Math.round((combinedSecs / PIONEER_MONTHLY_GOAL_SECONDS) * 100));
+      const remSecs = Math.max(0, PIONEER_MONTHLY_GOAL_SECONDS - combinedSecs);
+      document.getElementById('statGoalPercent').textContent = `${pct}%`;
+      document.getElementById('statGoalRemaining').textContent =
+        remSecs === 0 ? '50-hour monthly goal reached!' : `${formatHoursMins(remSecs)} remaining`;
+      document.getElementById('goalProgressBar').style.width = `${pct}%`;
+
+      const conductedBS = appState.studies.filter(s => s.conductedThisMonth).length;
+      document.getElementById('statActivityCounts').textContent =
+        `${appState.rvs.length} RVs • ${conductedBS}/${appState.studies.length} BS`;
+      document.getElementById('statD2DCount').textContent =
+        `${appState.d2d.length} Door-to-Door records`;
+    }
+
+    function renderSessionLogs() {
+      const container = document.getElementById('sessionLogContainer');
+      if (appState.sessions.length === 0) {
+        container.innerHTML = `<div class="empty-state">No logged daily sessions yet. Start the timer above and click <strong>Log Session to Month</strong> when finished.</div>`;
+        return;
+      }
+
+      let rows = appState.sessions.map(s => `
+        <tr>
+          <td><strong>${escapeHTML(s.date)}</strong></td>
+          <td>${formatHoursMins(s.seconds)} <span class="record-meta">(${formatHMS(s.seconds)})</span></td>
+          <td>${s.note ? escapeHTML(s.note) : '<span class="record-meta">—</span>'}</td>
+          <td style="text-align:right;">
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteSessionLog('${s.id}')">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Duration</th>
+                <th>Note</th>
+                <th style="text-align:right;">Action</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       2. DOOR-TO-DOOR RECORD
+    ========================================================================= */
+    function saveD2DRecord(e) {
+      e.preventDefault();
+      const editId = document.getElementById('d2dEditId').value;
+      const street = document.getElementById('d2dStreet').value.trim();
+      const house = document.getElementById('d2dHouse').value.trim();
+      const status = document.getElementById('d2dStatus').value;
+      const date = document.getElementById('d2dDate').value || getTodayISO();
+      const notes = document.getElementById('d2dNotes').value.trim();
+
+      if (!street || !house) return;
+
+      if (editId) {
+        const idx = appState.d2d.findIndex(item => item.id === editId);
+        if (idx !== -1) {
+          appState.d2d[idx] = { ...appState.d2d[idx], street, house, status, date, notes };
+        }
+        showToast('Door record updated');
+      } else {
+        appState.d2d.unshift({
+          id: generateId(),
+          street,
+          house,
+          status,
+          date,
+          notes
+        });
+        showToast('Door record saved');
+      }
+
+      resetD2DForm();
+      saveState();
+      renderAll();
+    }
+
+    function editD2DRecord(id) {
+      const item = appState.d2d.find(r => r.id === id);
+      if (!item) return;
+      document.getElementById('d2dEditId').value = item.id;
+      document.getElementById('d2dStreet').value = item.street;
+      document.getElementById('d2dHouse').value = item.house;
+      document.getElementById('d2dStatus').value = item.status;
+      document.getElementById('d2dDate').value = item.date;
+      document.getElementById('d2dNotes').value = item.notes || '';
+      document.getElementById('d2dFormTitle').textContent = 'Edit Door-to-Door Record';
+      document.getElementById('d2dSubmitBtn').textContent = 'Update Record';
+      document.getElementById('d2dCancelEditBtn').style.display = 'inline-flex';
+      document.getElementById('d2dStreet').focus();
+    }
+
+    function resetD2DForm() {
+      document.getElementById('d2dForm').reset();
+      document.getElementById('d2dEditId').value = '';
+      document.getElementById('d2dDate').value = getTodayISO();
+      document.getElementById('d2dFormTitle').textContent = 'Add Door-to-Door Record';
+      document.getElementById('d2dSubmitBtn').textContent = 'Save Door Record';
+      document.getElementById('d2dCancelEditBtn').style.display = 'none';
+    }
+
+    function cycleD2DStatus(id) {
+      const order = ['Not at Home', 'Good Call', 'Follow-up Needed', 'Busy', 'Do Not Call'];
+      const item = appState.d2d.find(r => r.id === id);
+      if (!item) return;
+      const nextIdx = (order.indexOf(item.status) + 1) % order.length;
+      item.status = order[nextIdx];
+      item.date = getTodayISO();
+      saveState();
+      renderAll();
+      showToast(`Status changed to: ${item.status}`);
+    }
+
+    function deleteD2DRecord(id) {
+      askConfirm(
+        'Delete Door-to-Door Record?',
+        'Are you sure you want to remove this house record?',
+        'Delete',
+        'btn-danger',
+        () => {
+          appState.d2d = appState.d2d.filter(r => r.id !== id);
+          saveState();
+          renderAll();
+          showToast('Door record deleted');
+        }
+      );
+    }
+
+    function promoteD2DToRV(id) {
+      const item = appState.d2d.find(r => r.id === id);
+      if (!item) return;
+      switchTab('rv');
+      resetRVForm();
+      document.getElementById('rvName').value = `Householder at ${item.house} ${item.street}`;
+      document.getElementById('rvAddress').value = `${item.house} ${item.street}`;
+      document.getElementById('rvLastDate').value = item.date || getTodayISO();
+      document.getElementById('rvNotes').value = item.notes || '';
+      document.getElementById('rvName').focus();
+      showToast('Copied details to Return Visit form — add name & save!');
+    }
+
+    function getStatusChipClass(status) {
+      switch (status) {
+        case 'Good Call': return 'st-good';
+        case 'Follow-up Needed': return 'st-followup';
+        case 'Busy': return 'st-busy';
+        case 'Do Not Call': return 'st-dnc';
+        default: return 'st-nah';
+      }
+    }
+
+    function renderD2DList() {
+      const container = document.getElementById('d2dListContainer');
+      const query = (document.getElementById('d2dSearch').value || '').toLowerCase();
+      const filterStatus = document.getElementById('d2dFilterStatus').value;
+
+      const filtered = appState.d2d.filter(item => {
+        const matchesStatus = filterStatus === 'ALL' || item.status === filterStatus;
+        const text = `${item.street} ${item.house} ${item.notes || ''}`.toLowerCase();
+        return matchesStatus && text.includes(query);
+      });
+
+      const nahCount = appState.d2d.filter(i => i.status === 'Not at Home').length;
+      const goodCount = appState.d2d.filter(i => i.status === 'Good Call').length;
+      document.getElementById('d2dSummaryLine').textContent =
+        `${appState.d2d.length} total • ${goodCount} Good Calls • ${nahCount} Not at Home`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">No matching door-to-door records.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <div class="record-item">
+          <div class="record-top">
+            <div>
+              <div class="record-title">${escapeHTML(item.house)} ${escapeHTML(item.street)}</div>
+              <div class="record-meta">Recorded: ${escapeHTML(item.date)}</div>
+            </div>
+            <span class="status-chip ${getStatusChipClass(item.status)}">${escapeHTML(item.status)}</span>
+          </div>
+          ${item.notes ? `<div class="record-notes">${escapeHTML(item.notes)}</div>` : ''}
+          <div class="record-actions">
+            <button type="button" class="btn btn-sm" onclick="cycleD2DStatus('${item.id}')">↻ Change Status</button>
+            <button type="button" class="btn btn-sm btn-accent" onclick="promoteD2DToRV('${item.id}')">➕ Promote to RV</button>
+            <button type="button" class="btn btn-sm" onclick="editD2DRecord('${item.id}')">Edit</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteD2DRecord('${item.id}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* =========================================================================
+       3. RETURN VISITS
+    ========================================================================= */
+    function saveRVRecord(e) {
+      e.preventDefault();
+      const editId = document.getElementById('rvEditId').value;
+      const name = document.getElementById('rvName').value.trim();
+      const address = document.getElementById('rvAddress').value.trim();
+      const bestTime = document.getElementById('rvBestTime').value.trim();
+      const lastDate = document.getElementById('rvLastDate').value || getTodayISO();
+      const topic = document.getElementById('rvTopic').value.trim();
+      const nextStep = document.getElementById('rvNextStep').value.trim();
+      const notes = document.getElementById('rvNotes').value.trim();
+
+      if (!name || !address) return;
+
+      if (editId) {
+        const idx = appState.rvs.findIndex(r => r.id === editId);
+        if (idx !== -1) {
+          appState.rvs[idx] = { ...appState.rvs[idx], name, address, bestTime, lastDate, topic, nextStep, notes };
+        }
+        showToast('Return Visit updated');
+      } else {
+        appState.rvs.unshift({
+          id: generateId(),
+          name,
+          address,
+          bestTime,
+          lastDate,
+          topic,
+          nextStep,
+          notes
+        });
+        showToast('Return Visit added');
+      }
+
+      resetRVForm();
+      saveState();
+      renderAll();
+    }
+
+    function editRVRecord(id) {
+      const rv = appState.rvs.find(r => r.id === id);
+      if (!rv) return;
+      document.getElementById('rvEditId').value = rv.id;
+      document.getElementById('rvName').value = rv.name;
+      document.getElementById('rvAddress').value = rv.address;
+      document.getElementById('rvBestTime').value = rv.bestTime || '';
+      document.getElementById('rvLastDate').value = rv.lastDate || getTodayISO();
+      document.getElementById('rvTopic').value = rv.topic || '';
+      document.getElementById('rvNextStep').value = rv.nextStep || '';
+      document.getElementById('rvNotes').value = rv.notes || '';
+
+      document.getElementById('rvFormTitle').textContent = 'Edit Return Visit';
+      document.getElementById('rvSubmitBtn').textContent = 'Update Return Visit';
+      document.getElementById('rvCancelEditBtn').style.display = 'inline-flex';
+      document.getElementById('rvName').focus();
+    }
+
+    function resetRVForm() {
+      document.getElementById('rvForm').reset();
+      document.getElementById('rvEditId').value = '';
+      document.getElementById('rvLastDate').value = getTodayISO();
+      document.getElementById('rvFormTitle').textContent = 'Add Return Visit';
+      document.getElementById('rvSubmitBtn').textContent = 'Save Return Visit';
+      document.getElementById('rvCancelEditBtn').style.display = 'none';
+    }
+
+    function openRVVisitModal(id) {
+      const rv = appState.rvs.find(r => r.id === id);
+      if (!rv) return;
+      document.getElementById('rvVisitTargetId').value = rv.id;
+      document.getElementById('rvVisitModalTitle').textContent = `Log Visit: ${rv.name}`;
+      document.getElementById('rvVisitDate').value = getTodayISO();
+      document.getElementById('rvVisitNewNote').value = '';
+      document.getElementById('rvVisitNextStep').value = rv.nextStep || '';
+      openModal('rvVisitModal');
+    }
+
+    function submitRVVisit() {
+      const id = document.getElementById('rvVisitTargetId').value;
+      const rv = appState.rvs.find(r => r.id === id);
+      if (!rv) return;
+
+      const visitDate = document.getElementById('rvVisitDate').value || getTodayISO();
+      const newNote = document.getElementById('rvVisitNewNote').value.trim();
+      const updatedNext = document.getElementById('rvVisitNextStep').value.trim();
+
+      rv.lastDate = visitDate;
+      if (updatedNext) rv.nextStep = updatedNext;
+      if (newNote) {
+        const entry = `[${visitDate}] ${newNote}`;
+        rv.notes = rv.notes ? `${entry}\n${rv.notes}` : entry;
+      }
+
+      saveState();
+      closeModal('rvVisitModal');
+      renderAll();
+      showToast(`Visit logged for ${rv.name}`);
+    }
+
+    function promoteRVToStudy(id) {
+      const rv = appState.rvs.find(r => r.id === id);
+      if (!rv) return;
+      switchTab('bs');
+      resetBSForm();
+      document.getElementById('bsName').value = rv.name;
+      document.getElementById('bsContact').value = rv.address;
+      document.getElementById('bsPublication').value = rv.topic || 'Enjoy Life Forever! - Lesson 01';
+      document.getElementById('bsSchedule').value = rv.bestTime || '';
+      document.getElementById('bsNotes').value = rv.notes || '';
+      document.getElementById('bsName').focus();
+      showToast('Copied to Bible Studies form — save when ready!');
+    }
+
+    function deleteRVRecord(id) {
+      askConfirm(
+        'Delete Return Visit?',
+        'Are you sure you want to remove this Return Visit?',
+        'Delete',
+        'btn-danger',
+        () => {
+          appState.rvs = appState.rvs.filter(r => r.id !== id);
+          saveState();
+          renderAll();
+          showToast('Return Visit deleted');
+        }
+      );
+    }
+
+    function renderRVList() {
+      const container = document.getElementById('rvListContainer');
+      const query = (document.getElementById('rvSearch').value || '').toLowerCase();
+
+      const filtered = appState.rvs.filter(rv => {
+        const text = `${rv.name} ${rv.address} ${rv.topic || ''} ${rv.notes || ''}`.toLowerCase();
+        return text.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">No Return Visits saved yet. Add a Return Visit above or promote one from Door-to-Door.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(rv => `
+        <div class="record-item">
+          <div class="record-top">
+            <div>
+              <div class="record-title">${escapeHTML(rv.name)}</div>
+              <div class="record-meta">📍 ${escapeHTML(rv.address)} ${rv.bestTime ? `• 🕒 ${escapeHTML(rv.bestTime)}` : ''}</div>
+            </div>
+            <span class="status-chip st-followup">Last visit: ${escapeHTML(rv.lastDate || '—')}</span>
+          </div>
+          ${rv.topic ? `<div class="record-meta"><strong>Topic/Pub:</strong> ${escapeHTML(rv.topic)}</div>` : ''}
+          ${rv.nextStep ? `<div class="record-meta" style="color:var(--primary);"><strong>Next Step:</strong> ${escapeHTML(rv.nextStep)}</div>` : ''}
+          ${rv.notes ? `<div class="record-notes">${escapeHTML(rv.notes)}</div>` : ''}
+          <div class="record-actions">
+            <button type="button" class="btn btn-sm btn-success" onclick="openRVVisitModal('${rv.id}')">✔ Log Visit</button>
+            <button type="button" class="btn btn-sm btn-accent" onclick="promoteRVToStudy('${rv.id}')">📖 Start Bible Study</button>
+            <button type="button" class="btn btn-sm" onclick="editRVRecord('${rv.id}')">Edit</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteRVRecord('${rv.id}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* =========================================================================
+       4. BIBLE STUDIES
+    ========================================================================= */
+    function saveBSRecord(e) {
+      e.preventDefault();
+      const editId = document.getElementById('bsEditId').value;
+      const name = document.getElementById('bsName').value.trim();
+      const contact = document.getElementById('bsContact').value.trim();
+      const publication = document.getElementById('bsPublication').value.trim();
+      const schedule = document.getElementById('bsSchedule').value.trim();
+      const notes = document.getElementById('bsNotes').value.trim();
+
+      if (!name) return;
+
+      if (editId) {
+        const idx = appState.studies.findIndex(s => s.id === editId);
+        if (idx !== -1) {
+          appState.studies[idx] = { ...appState.studies[idx], name, contact, publication, schedule, notes };
+        }
+        showToast('Bible Study updated');
+      } else {
+        appState.studies.unshift({
+          id: generateId(),
+          name,
+          contact,
+          publication,
+          schedule,
+          notes,
+          conductedThisMonth: true,
+          sessionsCount: 1
+        });
+        showToast('Bible Study added');
+      }
+
+      resetBSForm();
+      saveState();
+      renderAll();
+    }
+
+    function editBSRecord(id) {
+      const bs = appState.studies.find(s => s.id === id);
+      if (!bs) return;
+      document.getElementById('bsEditId').value = bs.id;
+      document.getElementById('bsName').value = bs.name;
+      document.getElementById('bsContact').value = bs.contact || '';
+      document.getElementById('bsPublication').value = bs.publication || '';
+      document.getElementById('bsSchedule').value = bs.schedule || '';
+      document.getElementById('bsNotes').value = bs.notes || '';
+
+      document.getElementById('bsFormTitle').textContent = 'Edit Bible Study';
+      document.getElementById('bsSubmitBtn').textContent = 'Update Bible Study';
+      document.getElementById('bsCancelEditBtn').style.display = 'inline-flex';
+      document.getElementById('bsName').focus();
+    }
+
+    function resetBSForm() {
+      document.getElementById('bsForm').reset();
+      document.getElementById('bsEditId').value = '';
+      document.getElementById('bsFormTitle').textContent = 'Add Bible Study';
+      document.getElementById('bsSubmitBtn').textContent = 'Save Bible Study';
+      document.getElementById('bsCancelEditBtn').style.display = 'none';
+    }
+
+    function toggleBSConducted(id) {
+      const bs = appState.studies.find(s => s.id === id);
+      if (!bs) return;
+      bs.conductedThisMonth = !bs.conductedThisMonth;
+      if (bs.conductedThisMonth && (!bs.sessionsCount || bs.sessionsCount === 0)) {
+        bs.sessionsCount = 1;
+      }
+      saveState();
+      renderAll();
+      showToast(bs.conductedThisMonth ? `Marked ${bs.name} as conducted this month` : `Unmarked ${bs.name}`);
+    }
+
+    function incrementBSSessions(id) {
+      const bs = appState.studies.find(s => s.id === id);
+      if (!bs) return;
+      bs.sessionsCount = (Number(bs.sessionsCount) || 0) + 1;
+      bs.conductedThisMonth = true;
+      saveState();
+      renderAll();
+      showToast(`Logged study session #${bs.sessionsCount} with ${bs.name}`);
+    }
+
+    function deleteBSRecord(id) {
+      askConfirm(
+        'Delete Bible Study?',
+        'Are you sure you want to remove this Bible Study record?',
+        'Delete',
+        'btn-danger',
+        () => {
+          appState.studies = appState.studies.filter(s => s.id !== id);
+          saveState();
+          renderAll();
+          showToast('Bible Study removed');
+        }
+      );
+    }
+
+    function renderBSList() {
+      const container = document.getElementById('bsListContainer');
+      const conductedCount = appState.studies.filter(s => s.conductedThisMonth).length;
+      document.getElementById('bsConductedSummary').textContent =
+        `${conductedCount} of ${appState.studies.length} conducted this month`;
+
+      if (appState.studies.length === 0) {
+        container.innerHTML = `<div class="empty-state">No Bible Studies added yet. Add a student above to track lessons and monthly study count.</div>`;
+        return;
+      }
+
+      container.innerHTML = appState.studies.map(bs => `
+        <div class="record-item">
+          <div class="record-top">
+            <div>
+              <div class="record-title">${escapeHTML(bs.name)}</div>
+              <div class="record-meta">
+                ${bs.contact ? `📍 ${escapeHTML(bs.contact)}` : ''}
+                ${bs.schedule ? ` • 🕒 ${escapeHTML(bs.schedule)}` : ''}
+              </div>
+            </div>
+            <span class="status-chip ${bs.conductedThisMonth ? 'st-good' : 'st-nah'}">
+              ${bs.conductedThisMonth ? `✔ Conducted (${bs.sessionsCount || 1}x)` : 'Not yet this month'}
+            </span>
+          </div>
+          ${bs.publication ? `<div class="record-meta"><strong>Publication / Lesson:</strong> ${escapeHTML(bs.publication)}</div>` : ''}
+          ${bs.notes ? `<div class="record-notes">${escapeHTML(bs.notes)}</div>` : ''}
+          <div class="record-actions">
+            <button type="button" class="btn btn-sm ${bs.conductedThisMonth ? 'btn-success' : ''}" onclick="toggleBSConducted('${bs.id}')">
+              ${bs.conductedThisMonth ? '✔ Conducted This Month' : '☐ Mark Conducted'}
+            </button>
+            <button type="button" class="btn btn-sm btn-accent" onclick="incrementBSSessions('${bs.id}')">
+              +1 Study Session
+            </button>
+            <button type="button" class="btn btn-sm" onclick="editBSRecord('${bs.id}')">Edit</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteBSRecord('${bs.id}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* =========================================================================
+       5. EXPORT / IMPORT JSON & NEW MONTH RESET
+    ========================================================================= */
+    function exportBackupJSON() {
+      // Snapshot current running timer cleanly without stopping it
+      const exportPayload = JSON.parse(JSON.stringify(appState));
+      exportPayload.exportedAt = new Date().toISOString();
+      exportPayload.appVersion = 'RegularPioneerTracker-1.0';
+
+      const jsonStr = JSON.stringify(exportPayload, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ministry-tracker-${getTodayISO()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast(`Exported ministry-tracker-${getTodayISO()}.json`);
+    }
+
+    function triggerImportJSON() {
+      const input = document.getElementById('jsonFileInput');
+      input.value = '';
+      input.click();
+    }
+
+    function handleImportFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || typeof parsed !== 'object' || (!parsed.timer && !parsed.sessions && !parsed.rvs)) {
+            showToast('Invalid backup file format.');
+            return;
+          }
+          mergeImportedState(parsed);
+          saveState();
+          renderAll();
+          showToast('Backup loaded! Picked up right where you left off.');
+        } catch (err) {
+          showToast('Could not read JSON file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function renderMonthlyReportPreview() {
+      const loggedSecs = getTotalLoggedSeconds();
+      const activeSecs = getCurrentSessionSeconds();
+      const totalSecs = loggedSecs + activeSecs;
+      const totalHrs = Math.floor(totalSecs / 3600);
+      const totalMins = Math.floor((totalSecs % 3600) / 60);
+      const conductedBS = appState.studies.filter(s => s.conductedThisMonth).length;
+
+      const summary = [
+        `Field Service Report Summary (${getTodayISO()})`,
+        `----------------------------------------`,
+        `• Total Hours: ${totalHrs} hrs ${totalMins} mins (Logged: ${formatHoursMins(loggedSecs)}${activeSecs >= 60 ? `, Unlogged session: ${formatHoursMins(activeSecs)}` : ''})`,
+        `• Different Bible Studies Conducted: ${conductedBS}`,
+        `• Active Return Visits: ${appState.rvs.length}`,
+        `• Door-to-Door Records Logged: ${appState.d2d.length}`
+      ].join('\n');
+
+      document.getElementById('monthlyReportPreview').textContent = summary;
+    }
+
+    function copyMonthlyReport() {
+      renderMonthlyReportPreview();
+      const text = document.getElementById('monthlyReportPreview').textContent;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Monthly summary copied to clipboard!');
+      } catch (e) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openNewMonthModal() {
+      askConfirm(
+        'Start New Service Month?',
+        'This will reset your monthly logged sessions, active session timer, and monthly Bible Study checkmarks back to 0—while keeping all your Return Visits, Bible Study students, and Door-to-Door records intact. (Tip: Export a backup first!)',
+        'Start New Month',
+        'btn-warning',
+        () => {
+          appState.timer = { accumulatedSeconds: 0, isRunning: false, lastStartedAt: null };
+          appState.sessions = [];
+          appState.studies.forEach(s => {
+            s.conductedThisMonth = false;
+            s.sessionsCount = 0;
+          });
+          saveState();
+          renderAll();
+          showToast('New month started! Return Visits & Bible Studies preserved.');
+        }
+      );
+    }
+
+    /* =========================================================================
+       UTILITIES & INITIALIZATION
+    ========================================================================= */
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function updateBadges() {
+      document.getElementById('badge-d2d').textContent = appState.d2d.length;
+      document.getElementById('badge-rv').textContent = appState.rvs.length;
+      document.getElementById('badge-bs').textContent = appState.studies.length;
+    }
+
+    function renderAll() {
+      updateTimerUI();
+      renderSessionLogs();
+      renderD2DList();
+      renderRVList();
+      renderBSList();
+      updateBadges();
+      renderMonthlyReportPreview();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('todayDateLabel').textContent = new Date().toLocaleDateString(undefined, {
+        weekday: 'long', year: 'numeric', month: 'short', day: 'numeric'
+      });
+      document.getElementById('d2dDate').value = getTodayISO();
+      document.getElementById('rvLastDate').value = getTodayISO();
+
+      loadState();
+      renderAll();
+
+      // Tick live stopwatch every second
+      timerInterval = setInterval(() => {
+        if (appState.timer.isRunning) {
+          updateTimerUI();
+        }
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
